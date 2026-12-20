@@ -21,5 +21,5 @@ public class PlayerEntity {
 
     @JsonIgnore
     @OneToMany(mappedBy = "player", cascade = CascadeType.REMOVE)
-    private List<FightEntity> fightsList;
+    private List<FightEntity> fights;
 }

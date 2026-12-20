@@ -15,13 +15,11 @@ public class PlayerJpaAdapter implements PlayerPersistencePort {
 
     private final PlayerJpaRepository playerJpaRepository;
 
-    public Optional<Players> findPlayerById(UUID id){
-        return playerJpaRepository.findById(id)
-                .map(this::toDomain);
-
+    public Optional<Players> findPlayerById(UUID id) {
+        return playerJpaRepository.findById(id).map(this::toDomain);
     }
 
-    private Players toDomain(PlayerEntity playerEntity){
+    private Players toDomain(PlayerEntity playerEntity) {
         Players players = new Players();
         players.setId(playerEntity.getId());
         players.setName(playerEntity.getName());

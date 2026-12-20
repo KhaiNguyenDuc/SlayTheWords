@@ -24,7 +24,7 @@ public class ScenarioEntity {
     @Column(name = "opening_question")
     private String openingQuestion;
 
-    @OneToMany(mappedBy = "scenario", cascade = CascadeType.REMOVE)
+    @OneToMany(mappedBy = "scenario")
     private List<FightEntity> fights;
 
 }

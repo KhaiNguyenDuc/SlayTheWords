@@ -27,7 +27,7 @@ public class BossEntity {
     @Column(name = "persona")
     private String persona;
 
-    @OneToMany(mappedBy = "boss", cascade = CascadeType.REMOVE)
+    @OneToMany(mappedBy = "boss")
     private List<FightEntity> fightsList;
 
 }

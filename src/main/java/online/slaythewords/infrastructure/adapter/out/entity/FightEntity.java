@@ -3,6 +3,7 @@ package online.slaythewords.infrastructure.adapter.out.entity;
 import jakarta.persistence.*;
 import online.slaythewords.domain.model.enums.FightStatus;
 
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -25,6 +26,9 @@ public class FightEntity {
     @JoinColumn(name = "scenario_id")
     private ScenarioEntity scenario;
 
+    @OneToMany(mappedBy = "fight", cascade = CascadeType.REMOVE)
+    private List<TurnEntity> turns;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "status")
     private FightStatus fightStatus;
@@ -38,6 +42,7 @@ public class FightEntity {
     @Column(name = "current_question")
     private String currentQuestion;
 
-    @Column(name = "version")
-    private long version;
+    @Version
+        @Column(name = "version")
+        private long version;
 }
